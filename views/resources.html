@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Recursos - Indústrias Wayne</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- CSS Personalizado -->
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg wayne-header">
+        <div class="container-fluid">
+            <a class="navbar-brand wayne-logo" href="/dashboard">
+                <i class="fas fa-shield-alt me-2"></i>INDÚSTRIAS WAYNE
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/resources">
+                            <i class="fas fa-boxes me-1"></i>Recursos
+                        </a>
+                    </li>
+                    <li class="nav-item manager-only">
+                        <a class="nav-link" href="#" onclick="showActivityLogs()">
+                            <i class="fas fa-history me-1"></i>Logs
+                        </a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a class="nav-link" href="#" onclick="showUserManagement()">
+                            <i class="fas fa-users me-1"></i>Usuários
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i>
+                            <span id="user-name">Usuário</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><span class="dropdown-item-text">
+                                <small class="text-muted">Role: <span id="user-role">-</span></small>
+                            </span></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item logout-btn" href="#">
+                                <i class="fas fa-sign-out-alt me-2"></i>Sair
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Container de Alertas -->
+    <div id="alert-container" class="position-fixed top-0 start-50 translate-middle-x" style="z-index: 1050; margin-top: 80px;"></div>
+
+    <!-- Conteúdo Principal -->
+    <div class="container-fluid mt-4">
+        
+        <!-- Cabeçalho da Página -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2><i class="fas fa-boxes me-2 text-warning"></i>Gestão de Recursos</h2>
+                    <button class="btn btn-wayne-primary manager-only" onclick="showAddResourceModal()">
+                        <i class="fas fa-plus me-2"></i>Adicionar Recurso
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="wayne-card">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label for="filterType" class="form-label">Tipo</label>
+                                <select class="form-select" id="filterType">
+                                    <option value="">Todos os tipos</option>
+                                    <option value="equipamento">Equipamento</option>
+                                    <option value="veiculo">Veículo</option>
+                                    <option value="dispositivo_seguranca">Dispositivo de Segurança</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="filterStatus" class="form-label">Status</label>
+                                <select class="form-select" id="filterStatus">
+                                    <option value="">Todos os status</option>
+                                    <option value="ativo">Ativo</option>
+                                    <option value="manutencao">Manutenção</option>
+                                    <option value="inativo">Inativo</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="filterLocation" class="form-label">Localização</label>
+                                <input type="text" class="form-control" id="filterLocation" placeholder="Filtrar por localização">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="filterSearch" class="form-label">Buscar</label>
+                                <input type="text" class="form-control" id="filterSearch" placeholder="Nome ou descrição">
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <button class="btn btn-wayne-secondary me-2" onclick="applyFilters()">
+                                    <i class="fas fa-search me-2"></i>Filtrar
+                                </button>
+                                <button class="btn btn-outline-secondary" onclick="clearFilters()">
+                                    <i class="fas fa-times me-2"></i>Limpar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabela de Recursos -->
+        <div class="row">
+            <div class="col-12">
+                <div class="wayne-card">
+                    <div class="wayne-card-header">
+                        <h5 class="mb-0"><i class="fas fa-list me-2"></i>Lista de Recursos</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="resources-table">
+                            <div class="spinner-wayne"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Adicionar/Editar Recurso -->
+    <div class="modal fade" id="resourceModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="resourceModalTitle">
+                        <i class="fas fa-plus me-2"></i>Adicionar Recurso
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="resourceForm">
+                    <div class="modal-body">
+                        <input type="hidden" id="resourceId">
+                        
+                        <div class="mb-3">
+                            <label for="resourceName" class="form-label">Nome *</label>
+                            <input type="text" class="form-control" id="resourceName" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="resourceType" class="form-label">Tipo *</label>
+                            <select class="form-select" id="resourceType" required>
+                                <option value="">Selecione o tipo</option>
+                                <option value="equipamento">Equipamento</option>
+                                <option value="veiculo">Veículo</option>
+                                <option value="dispositivo_seguranca">Dispositivo de Segurança</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="resourceDescription" class="form-label">Descrição</label>
+                            <textarea class="form-control" id="resourceDescription" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="resourceStatus" class="form-label">Status</label>
+                            <select class="form-select" id="resourceStatus">
+                                <option value="ativo">Ativo</option>
+                                <option value="manutencao">Manutenção</option>
+                                <option value="inativo">Inativo</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="resourceLocation" class="form-label">Localização</label>
+                            <input type="text" class="form-control" id="resourceLocation">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-wayne-primary" id="saveResourceBtn">
+                            <i class="fas fa-save me-2"></i>Salvar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação de Exclusão -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-exclamation-triangle text-danger me-2"></i>Confirmar Exclusão
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Tem certeza que deseja excluir o recurso <strong id="deleteResourceName"></strong>?</p>
+                    <p class="text-muted">Esta ação não pode ser desfeita.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+                        <i class="fas fa-trash me-2"></i>Excluir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Auth JS -->
+    <script src="/js/auth.js"></script>
+
+    <script>
+        let resources = [];
+        let currentResourceId = null;
+
+        // Proteger página e carregar dados
+        document.addEventListener('DOMContentLoaded', async function() {
+            const isAuthorized = await auth.protectPage();
+            if (isAuthorized) {
+                loadResources();
+                setupEventListeners();
+            }
+        });
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Formulário de recurso
+            document.getElementById('resourceForm').addEventListener('submit', handleResourceSubmit);
+            
+            // Filtros
+            document.getElementById('filterSearch').addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    applyFilters();
+                }
+            });
+        }
+
+        // Carregar recursos
+        async function loadResources(filters = {}) {
+            try {
+                let url = '/resources';
+                const params = new URLSearchParams();
+                
+                Object.keys(filters).forEach(key => {
+                    if (filters[key]) {
+                        params.append(key, filters[key]);
+                    }
+                });
+                
+                if (params.toString()) {
+                    url += '?' + params.toString();
+                }
+
+                const data = await api.get(url);
+                if (data && data.success) {
+                    resources = data.resources;
+                    displayResources();
+                }
+            } catch (error) {
+                console.error('Erro ao carregar recursos:', error);
+                auth.showAlert('Erro ao carregar recursos', 'danger');
+            }
+        }
+
+        // Exibir recursos na tabela
+        function displayResources() {
+            const container = document.getElementById('resources-table');
+
+            if (resources.length === 0) {
+                container.innerHTML = '<p class="text-center text-muted">Nenhum recurso encontrado</p>';
+                return;
+            }
+
+            let html = `
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>Tipo</th>
+                                <th>Status</th>
+                                <th>Localização</th>
+                                <th>Criado em</th>
+                                <th class="manager-only">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            resources.forEach(resource => {
+                html += `
+                    <tr>
+                        <td>${resource.id}</td>
+                        <td>
+                            <strong>${resource.name}</strong>
+                            ${resource.description ? `<br><small class="text-muted">${resource.description}</small>` : ''}
+                        </td>
+                        <td>${formatters.type(resource.type)}</td>
+                        <td>${formatters.status(resource.status)}</td>
+                        <td>${resource.location || '-'}</td>
+                        <td>${formatters.date(resource.created_at)}</td>
+                        <td class="manager-only">
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-warning" onclick="editResource(${resource.id})" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-outline-danger admin-only" onclick="deleteResource(${resource.id}, '${resource.name}')" title="Excluir">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+
+            // Aplicar controle de acesso
+            auth.setupRoleBasedMenu();
+        }
+
+        // Aplicar filtros
+        function applyFilters() {
+            const filters = {
+                type: document.getElementById('filterType').value,
+                status: document.getElementById('filterStatus').value,
+                location: document.getElementById('filterLocation').value,
+                search: document.getElementById('filterSearch').value
+            };
+
+            loadResources(filters);
+        }
+
+        // Limpar filtros
+        function clearFilters() {
+            document.getElementById('filterType').value = '';
+            document.getElementById('filterStatus').value = '';
+            document.getElementById('filterLocation').value = '';
+            document.getElementById('filterSearch').value = '';
+            loadResources();
+        }
+
+        // Mostrar modal de adicionar recurso
+        function showAddResourceModal() {
+            if (!auth.hasRole(['gerente', 'admin'])) {
+                auth.showAlert('Acesso negado', 'danger');
+                return;
+            }
+
+            currentResourceId = null;
+            document.getElementById('resourceModalTitle').innerHTML = '<i class="fas fa-plus me-2"></i>Adicionar Recurso';
+            document.getElementById('resourceForm').reset();
+            document.getElementById('resourceId').value = '';
+            
+            const modal = new bootstrap.Modal(document.getElementById('resourceModal'));
+            modal.show();
+        }
+
+        // Editar recurso
+        function editResource(id) {
+            if (!auth.hasRole(['gerente', 'admin'])) {
+                auth.showAlert('Acesso negado', 'danger');
+                return;
+            }
+
+            const resource = resources.find(r => r.id === id);
+            if (!resource) return;
+
+            currentResourceId = id;
+            document.getElementById('resourceModalTitle').innerHTML = '<i class="fas fa-edit me-2"></i>Editar Recurso';
+            
+            // Preencher formulário
+            document.getElementById('resourceId').value = resource.id;
+            document.getElementById('resourceName').value = resource.name;
+            document.getElementById('resourceType').value = resource.type;
+            document.getElementById('resourceDescription').value = resource.description || '';
+            document.getElementById('resourceStatus').value = resource.status;
+            document.getElementById('resourceLocation').value = resource.location || '';
+            
+            const modal = new bootstrap.Modal(document.getElementById('resourceModal'));
+            modal.show();
+        }
+
+        // Manipular envio do formulário
+        async function handleResourceSubmit(e) {
+            e.preventDefault();
+            
+            const saveBtn = document.getElementById('saveResourceBtn');
+            const originalText = saveBtn.innerHTML;
+            
+            // Mostrar loading
+            saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Salvando...';
+            saveBtn.disabled = true;
+
+            try {
+                const formData = {
+                    name: document.getElementById('resourceName').value,
+                    type: document.getElementById('resourceType').value,
+                    description: document.getElementById('resourceDescription').value,
+                    status: document.getElementById('resourceStatus').value,
+                    location: document.getElementById('resourceLocation').value
+                };
+
+                let result;
+                if (currentResourceId) {
+                    // Editar
+                    result = await api.put(`/resources/${currentResourceId}`, formData);
+                } else {
+                    // Criar
+                    result = await api.post('/resources', formData);
+                }
+
+                if (result && result.success) {
+                    auth.showAlert(result.message, 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('resourceModal')).hide();
+                    loadResources();
+                } else {
+                    auth.showAlert(result?.message || 'Erro ao salvar recurso', 'danger');
+                }
+            } catch (error) {
+                console.error('Erro ao salvar recurso:', error);
+                auth.showAlert('Erro ao salvar recurso', 'danger');
+            } finally {
+                // Restaurar botão
+                saveBtn.innerHTML = originalText;
+                saveBtn.disabled = false;
+            }
+        }
+
+        // Excluir recurso
+        function deleteResource(id, name) {
+            if (!auth.hasRole(['admin'])) {
+                auth.showAlert('Acesso negado', 'danger');
+                return;
+            }
+
+            currentResourceId = id;
+            document.getElementById('deleteResourceName').textContent = name;
+            
+            const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            modal.show();
+        }
+
+        // Confirmar exclusão
+        document.getElementById('confirmDeleteBtn').addEventListener('click', async function() {
+            if (!currentResourceId) return;
+
+            const btn = this;
+            const originalText = btn.innerHTML;
+            
+            // Mostrar loading
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Excluindo...';
+            btn.disabled = true;
+
+            try {
+                const result = await api.delete(`/resources/${currentResourceId}`);
+                
+                if (result && result.success) {
+                    auth.showAlert(result.message, 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('deleteModal')).hide();
+                    loadResources();
+                } else {
+                    auth.showAlert(result?.message || 'Erro ao excluir recurso', 'danger');
+                }
+            } catch (error) {
+                console.error('Erro ao excluir recurso:', error);
+                auth.showAlert('Erro ao excluir recurso', 'danger');
+            } finally {
+                // Restaurar botão
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                currentResourceId = null;
+            }
+        });
+    </script>
+</body>
+</html>
+

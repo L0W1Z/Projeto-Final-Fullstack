@@ -1,0 +1,350 @@
+/* Estilo personalizado para o Sistema Wayne Industries */
+
+:root {
+    --wayne-primary: #1a1a1a;
+    --wayne-secondary: #ffd700;
+    --wayne-accent: #0066cc;
+    --wayne-dark: #000000;
+    --wayne-light: #f8f9fa;
+    --wayne-success: #28a745;
+    --wayne-warning: #ffc107;
+    --wayne-danger: #dc3545;
+    --wayne-info: #17a2b8;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* Header personalizado */
+.wayne-header {
+    background: linear-gradient(90deg, var(--wayne-primary) 0%, var(--wayne-dark) 100%);
+    border-bottom: 3px solid var(--wayne-secondary);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.wayne-logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--wayne-secondary);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Cards personalizados */
+.wayne-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.wayne-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--wayne-secondary);
+    box-shadow: 0 12px 40px rgba(255, 215, 0, 0.1);
+}
+
+.wayne-card-header {
+    background: linear-gradient(90deg, var(--wayne-secondary) 0%, #ffed4e 100%);
+    color: var(--wayne-dark);
+    font-weight: bold;
+    border-radius: 15px 15px 0 0;
+}
+
+/* Botões personalizados */
+.btn-wayne-primary {
+    background: linear-gradient(45deg, var(--wayne-secondary) 0%, #ffed4e 100%);
+    border: none;
+    color: var(--wayne-dark);
+    font-weight: bold;
+    border-radius: 25px;
+    padding: 10px 25px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-wayne-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+    color: var(--wayne-dark);
+}
+
+.btn-wayne-secondary {
+    background: transparent;
+    border: 2px solid var(--wayne-secondary);
+    color: var(--wayne-secondary);
+    font-weight: bold;
+    border-radius: 25px;
+    padding: 8px 20px;
+    transition: all 0.3s ease;
+}
+
+.btn-wayne-secondary:hover {
+    background: var(--wayne-secondary);
+    color: var(--wayne-dark);
+    transform: translateY(-2px);
+}
+
+/* Formulários */
+.form-control {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--wayne-secondary);
+    box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+    color: #ffffff;
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.form-label {
+    color: var(--wayne-secondary);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Tabelas */
+.table-dark {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table-dark th {
+    background: var(--wayne-secondary);
+    color: var(--wayne-dark);
+    font-weight: bold;
+    border: none;
+    padding: 15px;
+}
+
+.table-dark td {
+    border-color: rgba(255, 215, 0, 0.1);
+    padding: 12px 15px;
+    vertical-align: middle;
+}
+
+.table-dark tbody tr:hover {
+    background: rgba(255, 215, 0, 0.1);
+}
+
+/* Badges de status */
+.badge-status-ativo {
+    background: var(--wayne-success);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.badge-status-manutencao {
+    background: var(--wayne-warning);
+    color: var(--wayne-dark);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.badge-status-inativo {
+    background: var(--wayne-danger);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+/* Navegação */
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 500;
+    padding: 10px 15px !important;
+    border-radius: 8px;
+    margin: 0 5px;
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--wayne-secondary) !important;
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.navbar-nav .nav-link.active {
+    color: var(--wayne-secondary) !important;
+    background: rgba(255, 215, 0, 0.2);
+}
+
+/* Alertas personalizados */
+.alert-wayne {
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid var(--wayne-secondary);
+    color: var(--wayne-secondary);
+    border-radius: 10px;
+}
+
+/* Sidebar */
+.sidebar {
+    background: linear-gradient(180deg, var(--wayne-primary) 0%, var(--wayne-dark) 100%);
+    min-height: 100vh;
+    border-right: 2px solid var(--wayne-secondary);
+}
+
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    padding: 15px 20px;
+    border-radius: 0;
+    transition: all 0.3s ease;
+}
+
+.sidebar .nav-link:hover {
+    background: rgba(255, 215, 0, 0.1);
+    color: var(--wayne-secondary);
+    padding-left: 25px;
+}
+
+.sidebar .nav-link.active {
+    background: var(--wayne-secondary);
+    color: var(--wayne-dark);
+    font-weight: bold;
+}
+
+/* Animações */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 215, 0, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+    }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .wayne-logo {
+        font-size: 1.4rem;
+    }
+    
+    .wayne-card {
+        margin-bottom: 20px;
+    }
+    
+    .btn-wayne-primary,
+    .btn-wayne-secondary {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+
+/* Loading spinner */
+.spinner-wayne {
+    border: 4px solid rgba(255, 215, 0, 0.3);
+    border-radius: 50%;
+    border-top: 4px solid var(--wayne-secondary);
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--wayne-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--wayne-secondary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ffed4e;
+}
+
+/* Efeitos de hover para ícones */
+.icon-hover {
+    transition: all 0.3s ease;
+}
+
+.icon-hover:hover {
+    color: var(--wayne-secondary);
+    transform: scale(1.1);
+}
+
+/* Estilo para modais */
+.modal-content {
+    background: linear-gradient(135deg, var(--wayne-primary) 0%, #2d2d2d 100%);
+    border: 1px solid var(--wayne-secondary);
+    border-radius: 15px;
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+/* Estilo para dropdowns */
+.dropdown-menu {
+    background: rgba(26, 26, 26, 0.95);
+    border: 1px solid var(--wayne-secondary);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.dropdown-item {
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+}
+
+.dropdown-item:hover {
+    background: rgba(255, 215, 0, 0.1);
+    color: var(--wayne-secondary);
+}
+

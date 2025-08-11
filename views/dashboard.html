@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Indústrias Wayne</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- CSS Personalizado -->
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg wayne-header">
+        <div class="container-fluid">
+            <a class="navbar-brand wayne-logo" href="/dashboard">
+                <i class="fas fa-shield-alt me-2"></i>INDÚSTRIAS WAYNE
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/dashboard">
+                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/resources">
+                            <i class="fas fa-boxes me-1"></i>Recursos
+                        </a>
+                    </li>
+                    <li class="nav-item manager-only">
+                        <a class="nav-link" href="#" onclick="showActivityLogs()">
+                            <i class="fas fa-history me-1"></i>Logs
+                        </a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a class="nav-link" href="#" onclick="showUserManagement()">
+                            <i class="fas fa-users me-1"></i>Usuários
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i>
+                            <span id="user-name">Usuário</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><span class="dropdown-item-text">
+                                <small class="text-muted">Role: <span id="user-role">-</span></small>
+                            </span></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item logout-btn" href="#">
+                                <i class="fas fa-sign-out-alt me-2"></i>Sair
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Container de Alertas -->
+    <div id="alert-container" class="position-fixed top-0 start-50 translate-middle-x" style="z-index: 1050; margin-top: 80px;"></div>
+
+    <!-- Conteúdo Principal -->
+    <div class="container-fluid mt-4">
+        
+        <!-- Cards de Métricas Principais -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="wayne-card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-users fa-2x text-warning mb-3"></i>
+                        <h3 class="card-title" id="total-users">-</h3>
+                        <p class="card-text text-muted">Usuários Ativos</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-3">
+                <div class="wayne-card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-boxes fa-2x text-info mb-3"></i>
+                        <h3 class="card-title" id="total-resources">-</h3>
+                        <p class="card-text text-muted">Total de Recursos</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-3">
+                <div class="wayne-card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-check-circle fa-2x text-success mb-3"></i>
+                        <h3 class="card-title" id="active-resources">-</h3>
+                        <p class="card-text text-muted">Recursos Ativos</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-3">
+                <div class="wayne-card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-exclamation-triangle fa-2x text-warning mb-3"></i>
+                        <h3 class="card-title" id="maintenance-resources">-</h3>
+                        <p class="card-text text-muted">Em Manutenção</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráficos -->
+        <div class="row mb-4">
+            <!-- Gráfico de Status dos Recursos -->
+            <div class="col-md-6 mb-3">
+                <div class="wayne-card h-100">
+                    <div class="wayne-card-header">
+                        <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Status dos Recursos</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="statusChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gráfico de Tipos de Recursos -->
+            <div class="col-md-6 mb-3">
+                <div class="wayne-card h-100">
+                    <div class="wayne-card-header">
+                        <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Tipos de Recursos</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="typeChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Atividades Recentes e Alertas -->
+        <div class="row mb-4">
+            <!-- Atividades Recentes -->
+            <div class="col-md-8 mb-3">
+                <div class="wayne-card h-100">
+                    <div class="wayne-card-header">
+                        <h5 class="mb-0"><i class="fas fa-clock me-2"></i>Atividades Recentes</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="recent-activities">
+                            <div class="spinner-wayne"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Alertas de Segurança -->
+            <div class="col-md-4 mb-3">
+                <div class="wayne-card h-100">
+                    <div class="wayne-card-header">
+                        <h5 class="mb-0"><i class="fas fa-bell me-2"></i>Alertas</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="security-alerts">
+                            <div class="spinner-wayne"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recursos por Localização -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="wayne-card">
+                    <div class="wayne-card-header">
+                        <h5 class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>Recursos por Localização</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="locationChart" width="400" height="100"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Logs de Atividade -->
+    <div class="modal fade" id="logsModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-history me-2"></i>Logs de Atividade</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="logs-content">
+                        <div class="spinner-wayne"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Gerenciamento de Usuários -->
+    <div class="modal fade" id="usersModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-users me-2"></i>Gerenciamento de Usuários</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <button class="btn btn-wayne-primary" onclick="showAddUserForm()">
+                            <i class="fas fa-plus me-2"></i>Adicionar Usuário
+                        </button>
+                    </div>
+                    <div id="users-content">
+                        <div class="spinner-wayne"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Auth JS -->
+    <script src="/js/auth.js"></script>
+
+    <script>
+        let dashboardData = null;
+        let statusChart = null;
+        let typeChart = null;
+        let locationChart = null;
+
+        // Proteger página e carregar dados
+        document.addEventListener('DOMContentLoaded', async function() {
+            const isAuthorized = await auth.protectPage();
+            if (isAuthorized) {
+                loadDashboardData();
+                
+                // Atualizar dados a cada 30 segundos
+                setInterval(loadDashboardData, 30000);
+            }
+        });
+
+        // Carregar dados do dashboard
+        async function loadDashboardData() {
+            try {
+                const data = await api.get('/dashboard/data');
+                if (data && data.success) {
+                    dashboardData = data.data;
+                    updateMetrics();
+                    updateCharts();
+                    updateRecentActivities();
+                    loadSecurityAlerts();
+                }
+            } catch (error) {
+                console.error('Erro ao carregar dados do dashboard:', error);
+            }
+        }
+
+        // Atualizar métricas principais
+        function updateMetrics() {
+            if (!dashboardData) return;
+
+            document.getElementById('total-users').textContent = dashboardData.totalUsers || 0;
+            document.getElementById('total-resources').textContent = dashboardData.totalResources || 0;
+
+            // Calcular recursos ativos e em manutenção
+            let activeCount = 0;
+            let maintenanceCount = 0;
+            
+            if (dashboardData.resourcesByStatus) {
+                dashboardData.resourcesByStatus.forEach(item => {
+                    if (item.status === 'ativo') activeCount = item.count;
+                    if (item.status === 'manutencao') maintenanceCount = item.count;
+                });
+            }
+
+            document.getElementById('active-resources').textContent = activeCount;
+            document.getElementById('maintenance-resources').textContent = maintenanceCount;
+        }
+
+        // Atualizar gráficos
+        function updateCharts() {
+            if (!dashboardData) return;
+
+            updateStatusChart();
+            updateTypeChart();
+            updateLocationChart();
+        }
+
+        // Gráfico de status dos recursos
+        function updateStatusChart() {
+            const ctx = document.getElementById('statusChart').getContext('2d');
+            
+            if (statusChart) {
+                statusChart.destroy();
+            }
+
+            const statusData = dashboardData.resourcesByStatus || [];
+            const labels = statusData.map(item => formatters.status(item.status).replace(/<[^>]*>/g, ''));
+            const data = statusData.map(item => item.count);
+            const colors = ['#28a745', '#ffc107', '#dc3545'];
+
+            statusChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: colors,
+                        borderWidth: 2,
+                        borderColor: '#1a1a1a'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#ffffff'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Gráfico de tipos de recursos
+        function updateTypeChart() {
+            const ctx = document.getElementById('typeChart').getContext('2d');
+            
+            if (typeChart) {
+                typeChart.destroy();
+            }
+
+            const typeData = dashboardData.resourcesByType || [];
+            const labels = typeData.map(item => formatters.type(item.type));
+            const data = typeData.map(item => item.count);
+
+            typeChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Quantidade',
+                        data: data,
+                        backgroundColor: 'rgba(255, 215, 0, 0.8)',
+                        borderColor: '#ffd700',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#ffffff'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#ffffff'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#ffffff'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Gráfico de recursos por localização
+        function updateLocationChart() {
+            const ctx = document.getElementById('locationChart').getContext('2d');
+            
+            if (locationChart) {
+                locationChart.destroy();
+            }
+
+            const locationData = dashboardData.resourcesByLocation || [];
+            const labels = locationData.map(item => item.location || 'Sem localização');
+            const data = locationData.map(item => item.count);
+
+            locationChart = new Chart(ctx, {
+                type: 'horizontalBar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Recursos',
+                        data: data,
+                        backgroundColor: 'rgba(0, 102, 204, 0.8)',
+                        borderColor: '#0066cc',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#ffffff'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: {
+                                color: '#ffffff'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        },
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#ffffff'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Atualizar atividades recentes
+        function updateRecentActivities() {
+            const container = document.getElementById('recent-activities');
+            const activities = dashboardData.recentActivities || [];
+
+            if (activities.length === 0) {
+                container.innerHTML = '<p class="text-muted text-center">Nenhuma atividade recente</p>';
+                return;
+            }
+
+            let html = '<div class="list-group list-group-flush">';
+            activities.forEach(activity => {
+                const icon = getActivityIcon(activity.action);
+                html += `
+                    <div class="list-group-item bg-transparent border-secondary">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">
+                                <i class="${icon} me-2"></i>${activity.action}
+                            </h6>
+                            <small class="text-muted">${formatters.date(activity.timestamp)}</small>
+                        </div>
+                        <p class="mb-1">
+                            <strong>Usuário:</strong> ${activity.username || 'Sistema'}
+                            ${activity.resource_name ? `<br><strong>Recurso:</strong> ${activity.resource_name}` : ''}
+                        </p>
+                        <small class="text-muted">IP: ${activity.ip_address || '-'}</small>
+                    </div>
+                `;
+            });
+            html += '</div>';
+
+            container.innerHTML = html;
+        }
+
+        // Obter ícone para ação
+        function getActivityIcon(action) {
+            const icons = {
+                'login_attempt': 'fas fa-sign-in-alt text-info',
+                'view_dashboard': 'fas fa-tachometer-alt text-primary',
+                'view_resources': 'fas fa-boxes text-secondary',
+                'create_resource': 'fas fa-plus text-success',
+                'update_resource': 'fas fa-edit text-warning',
+                'delete_resource': 'fas fa-trash text-danger',
+                'view_users': 'fas fa-users text-info'
+            };
+            return icons[action] || 'fas fa-circle text-muted';
+        }
+
+        // Carregar alertas de segurança
+        async function loadSecurityAlerts() {
+            try {
+                const data = await api.get('/dashboard/alerts');
+                if (data && data.success) {
+                    updateSecurityAlerts(data.alerts);
+                }
+            } catch (error) {
+                console.error('Erro ao carregar alertas:', error);
+            }
+        }
+
+        // Atualizar alertas de segurança
+        function updateSecurityAlerts(alerts) {
+            const container = document.getElementById('security-alerts');
+
+            if (alerts.length === 0) {
+                container.innerHTML = '<div class="alert alert-success"><i class="fas fa-check-circle me-2"></i>Nenhum alerta ativo</div>';
+                return;
+            }
+
+            let html = '';
+            alerts.forEach(alert => {
+                const alertClass = alert.type === 'danger' ? 'alert-danger' : 'alert-warning';
+                const icon = alert.type === 'danger' ? 'fas fa-exclamation-triangle' : 'fas fa-exclamation-circle';
+                
+                html += `
+                    <div class="alert ${alertClass} alert-dismissible fade show">
+                        <i class="${icon} me-2"></i>
+                        <strong>${alert.title}</strong><br>
+                        <small>${alert.message}</small>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Mostrar logs de atividade
+        async function showActivityLogs() {
+            const modal = new bootstrap.Modal(document.getElementById('logsModal'));
+            modal.show();
+
+            try {
+                const data = await api.get('/dashboard/logs?limit=50');
+                if (data && data.success) {
+                    displayActivityLogs(data.logs);
+                }
+            } catch (error) {
+                console.error('Erro ao carregar logs:', error);
+            }
+        }
+
+        // Exibir logs de atividade
+        function displayActivityLogs(logs) {
+            const container = document.getElementById('logs-content');
+
+            if (logs.length === 0) {
+                container.innerHTML = '<p class="text-center text-muted">Nenhum log encontrado</p>';
+                return;
+            }
+
+            let html = `
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>Data/Hora</th>
+                                <th>Usuário</th>
+                                <th>Ação</th>
+                                <th>Recurso</th>
+                                <th>IP</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            logs.forEach(log => {
+                html += `
+                    <tr>
+                        <td>${formatters.date(log.timestamp)}</td>
+                        <td>${log.username || '-'} ${log.role ? `(${formatters.role(log.role)})` : ''}</td>
+                        <td><i class="${getActivityIcon(log.action)} me-2"></i>${log.action}</td>
+                        <td>${log.resource_name || '-'}</td>
+                        <td><small>${log.ip_address || '-'}</small></td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        }
+
+        // Mostrar gerenciamento de usuários
+        async function showUserManagement() {
+            const modal = new bootstrap.Modal(document.getElementById('usersModal'));
+            modal.show();
+
+            try {
+                const data = await api.get('/auth/users');
+                if (data && data.success) {
+                    displayUsers(data.users);
+                }
+            } catch (error) {
+                console.error('Erro ao carregar usuários:', error);
+            }
+        }
+
+        // Exibir usuários
+        function displayUsers(users) {
+            const container = document.getElementById('users-content');
+
+            if (users.length === 0) {
+                container.innerHTML = '<p class="text-center text-muted">Nenhum usuário encontrado</p>';
+                return;
+            }
+
+            let html = `
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuário</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Criado em</th>
+                                <th>Último Login</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            users.forEach(user => {
+                html += `
+                    <tr>
+                        <td>${user.id}</td>
+                        <td>${user.username}</td>
+                        <td>${user.email}</td>
+                        <td><span class="badge bg-primary">${formatters.role(user.role)}</span></td>
+                        <td>${formatters.date(user.created_at)}</td>
+                        <td>${formatters.date(user.last_login)}</td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        }
+
+        // Mostrar formulário de adicionar usuário
+        function showAddUserForm() {
+            // Implementar formulário de adicionar usuário
+            auth.showAlert('Funcionalidade em desenvolvimento', 'info');
+        }
+    </script>
+</body>
+</html>
+

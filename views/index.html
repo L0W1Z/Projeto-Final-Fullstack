@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indústrias Wayne - Sistema de Segurança</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- CSS Personalizado -->
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Hero Section -->
+    <section class="min-vh-100 d-flex align-items-center justify-content-center position-relative">
+        <div class="container text-center">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <!-- Logo e Título Principal -->
+                    <div class="mb-5 fade-in-up">
+                        <i class="fas fa-shield-alt fa-5x text-warning mb-4 pulse"></i>
+                        <h1 class="wayne-logo display-3 mb-3">INDÚSTRIAS WAYNE</h1>
+                        <h2 class="h3 text-light mb-4">Sistema de Gerenciamento de Segurança</h2>
+                        <p class="lead text-muted mb-5">
+                            Controle total sobre recursos, usuários e segurança das instalações da Wayne Industries.
+                            Tecnologia de ponta para proteção máxima.
+                        </p>
+                    </div>
+
+                    <!-- Botões de Ação -->
+                    <div class="mb-5 fade-in-up">
+                        <a href="/login" class="btn btn-wayne-primary btn-lg me-3 mb-3">
+                            <i class="fas fa-sign-in-alt me-2"></i>Acessar Sistema
+                        </a>
+                        <a href="#features" class="btn btn-wayne-secondary btn-lg mb-3">
+                            <i class="fas fa-info-circle me-2"></i>Saiba Mais
+                        </a>
+                    </div>
+
+                    <!-- Estatísticas Rápidas -->
+                    <div class="row text-center fade-in-up">
+                        <div class="col-md-4 mb-3">
+                            <div class="wayne-card h-100 p-3">
+                                <i class="fas fa-shield-alt fa-2x text-success mb-2"></i>
+                                <h4>100%</h4>
+                                <p class="text-muted mb-0">Seguro</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="wayne-card h-100 p-3">
+                                <i class="fas fa-clock fa-2x text-info mb-2"></i>
+                                <h4>24/7</h4>
+                                <p class="text-muted mb-0">Monitoramento</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="wayne-card h-100 p-3">
+                                <i class="fas fa-users fa-2x text-warning mb-2"></i>
+                                <h4>Multi-usuário</h4>
+                                <p class="text-muted mb-0">Controle de Acesso</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="position-absolute bottom-0 start-50 translate-middle-x mb-4">
+            <a href="#features" class="text-warning">
+                <i class="fas fa-chevron-down fa-2x"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="display-5 text-warning mb-3">Funcionalidades Principais</h2>
+                    <p class="lead text-muted">Tecnologia avançada para gerenciamento completo de segurança</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Controle de Acesso -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="wayne-card h-100 p-4 text-center">
+                        <i class="fas fa-user-shield fa-3x text-warning mb-3"></i>
+                        <h4 class="mb-3">Controle de Acesso</h4>
+                        <p class="text-muted">
+                            Sistema de autenticação robusto com diferentes níveis de permissão.
+                            Funcionários, gerentes e administradores com acessos específicos.
+                        </p>
+                        <ul class="list-unstyled text-start mt-3">
+                            <li><i class="fas fa-check text-success me-2"></i>Autenticação JWT</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Controle por Roles</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Logs de Acesso</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Gestão de Recursos -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="wayne-card h-100 p-4 text-center">
+                        <i class="fas fa-boxes fa-3x text-info mb-3"></i>
+                        <h4 class="mb-3">Gestão de Recursos</h4>
+                        <p class="text-muted">
+                            Controle completo do inventário de equipamentos, veículos e 
+                            dispositivos de segurança das instalações.
+                        </p>
+                        <ul class="list-unstyled text-start mt-3">
+                            <li><i class="fas fa-check text-success me-2"></i>CRUD Completo</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Filtros Avançados</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Status em Tempo Real</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Dashboard -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="wayne-card h-100 p-4 text-center">
+                        <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+                        <h4 class="mb-3">Dashboard Inteligente</h4>
+                        <p class="text-muted">
+                            Visualização em tempo real de dados críticos, métricas de 
+                            segurança e alertas do sistema.
+                        </p>
+                        <ul class="list-unstyled text-start mt-3">
+                            <li><i class="fas fa-check text-success me-2"></i>Gráficos Interativos</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Alertas Automáticos</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Relatórios Detalhados</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Monitoramento -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="wayne-card h-100 p-4 text-center">
+                        <i class="fas fa-eye fa-3x text-danger mb-3"></i>
+                        <h4 class="mb-3">Monitoramento 24/7</h4>
+                        <p class="text-muted">
+                            Acompanhamento contínuo de todas as atividades e recursos
+                            com histórico completo de operações.
+                        </p>
+                        <ul class="list-unstyled text-start mt-3">
+                            <li><i class="fas fa-check text-success me-2"></i>Logs Detalhados</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Histórico Completo</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Auditoria Total</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Segurança -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="wayne-card h-100 p-4 text-center">
+                        <i class="fas fa-lock fa-3x text-warning mb-3"></i>
+                        <h4 class="mb-3">Segurança Avançada</h4>
+                        <p class="text-muted">
+                            Criptografia de dados, proteção contra ataques e 
+                            medidas de segurança de nível empresarial.
+                        </p>
+                        <ul class="list-unstyled text-start mt-3">
+                            <li><i class="fas fa-check text-success me-2"></i>Criptografia</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Proteção CSRF</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Validação Rigorosa</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Responsivo -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="wayne-card h-100 p-4 text-center">
+                        <i class="fas fa-mobile-alt fa-3x text-info mb-3"></i>
+                        <h4 class="mb-3">Interface Responsiva</h4>
+                        <p class="text-muted">
+                            Acesso completo via desktop, tablet ou smartphone
+                            com interface otimizada para todos os dispositivos.
+                        </p>
+                        <ul class="list-unstyled text-start mt-3">
+                            <li><i class="fas fa-check text-success me-2"></i>Design Responsivo</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Touch Friendly</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Cross-Platform</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="py-5 bg-dark">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="display-5 text-warning mb-3">Tecnologias Utilizadas</h2>
+                    <p class="lead text-muted">Stack moderno e confiável para máxima performance</p>
+                </div>
+            </div>
+
+            <div class="row text-center g-4">
+                <div class="col-md-2 col-sm-4 col-6">
+                    <div class="p-3">
+                        <i class="fab fa-node-js fa-3x text-success mb-2"></i>
+                        <h6 class="text-light">Node.js</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6">
+                    <div class="p-3">
+                        <i class="fas fa-server fa-3x text-warning mb-2"></i>
+                        <h6 class="text-light">Express</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6">
+                    <div class="p-3">
+                        <i class="fas fa-database fa-3x text-info mb-2"></i>
+                        <h6 class="text-light">SQLite</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6">
+                    <div class="p-3">
+                        <i class="fab fa-bootstrap fa-3x text-primary mb-2"></i>
+                        <h6 class="text-light">Bootstrap</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6">
+                    <div class="p-3">
+                        <i class="fab fa-js-square fa-3x text-warning mb-2"></i>
+                        <h6 class="text-light">JavaScript</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6">
+                    <div class="p-3">
+                        <i class="fas fa-chart-bar fa-3x text-danger mb-2"></i>
+                        <h6 class="text-light">Chart.js</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <div class="wayne-card p-5">
+                        <h2 class="display-6 text-warning mb-3">Pronto para Começar?</h2>
+                        <p class="lead text-muted mb-4">
+                            Acesse o sistema agora e experimente o controle total sobre 
+                            a segurança das Indústrias Wayne.
+                        </p>
+                        <div class="mb-4">
+                            <a href="/login" class="btn btn-wayne-primary btn-lg me-3">
+                                <i class="fas fa-rocket me-2"></i>Acessar Sistema
+                            </a>
+                        </div>
+                        <div class="alert alert-wayne">
+                            <h6><i class="fas fa-info-circle me-2"></i>Credenciais de Demonstração</h6>
+                            <p class="mb-0">
+                                <strong>Usuário:</strong> admin | <strong>Senha:</strong> admin123
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 bg-dark border-top border-warning">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-muted mb-0">
+                        © 2024 Wayne Industries. Todos os direitos reservados.
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-muted mb-0">
+                        Sistema de Gerenciamento de Segurança v1.0
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Verificar se já está logado e redirecionar
+        if (localStorage.getItem('wayne_token')) {
+            window.location.href = '/dashboard';
+        }
+
+        // Smooth scroll para âncoras
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animação de entrada dos elementos
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos para animação
+        document.querySelectorAll('.wayne-card, .fade-in-up').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Efeito de digitação no título
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // Aplicar efeito de digitação após carregamento
+        window.addEventListener('load', () => {
+            const title = document.querySelector('.wayne-logo');
+            if (title) {
+                const originalText = title.textContent;
+                typeWriter(title, originalText, 150);
+            }
+        });
+
+        // Parallax effect para o hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('section');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
+
